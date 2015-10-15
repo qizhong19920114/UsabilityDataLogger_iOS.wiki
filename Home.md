@@ -108,7 +108,7 @@ Safari sandbox path:
 
 Output file reader id:
  
-@"com.savysoda.WiFiHDFree
+com.savysoda.WiFiHDFree
 
 Use find and replace built in function in Sublime2 to modify those values. 
   
