@@ -57,24 +57,30 @@ To register/profile an iOS device, we need to get the device's UUID in the XCode
 ## Installation part 3 (SandBox Path)
 Need to change the SandBox Path in cydia tweak code to be able to find and modify data files. The biggest challenge of iOS jailbreak development is file operation. Directoreis of user applications and system applications are encoded with a sequence of numbers and letters and the sandbox sequence changes everytime the application re-installed. Therefore, certain sandbox sequence (for Usability Data Logger UI and for Pro Documents) need to be known and added to the tweak code. All other apps's data are accessed using the Unix "find" command. 
 
-###Step1: find out the file path of Mobile Data Logger app. 
+###Step1: find and replace the file path of Mobile Data Logger app. 
 Open deviceconsole on your Macbook terminal. Open the application on your mobile device. Go to Recording tab and click on "start button". The file path should be shown in the terminal. For example, you should see a line similar to the line below. The file path of the app in this example is /var/mobile/Containers/Data/Application/2437026F-3995-48EB-B2A3-86B3ECC01297. And the sandbox sequence is 2437026F-3995-48EB-B2A3-86B3ECC01297.  (make sure you write this down because you will need this for the tweak source code)
 
 ```
 Aug 19 23:25:16 iPad29 MobileDataLogger[2123] <Warning>: MobileDataLogger_filepath: /var/mobile/Containers/Data/Application/2437026F-3995-48EB-B2A3-86B3ECC01297/Documents
 ```
-###Step2: find out the file path of Documents Pro 
+###Step2: find and replace the file path of data file reader (Documents Pro is what we use )
+Use the similar method of how we find the MobileDataLogger sandbox to find the data file reader sandbox path
 
-##### need to chmod on the /var/mobile/Containers/Data/Application/ directory
+###Step3: changing file access permission for non-system apps
+need to chmod on the /var/mobile/Containers/Data/Application/ directory to 777 to obtain read and write permission.  
 
-##### need to install keyboard and capture the keyboard file path
+###Step4: find and replace the file path of Safari
+Use the similar method of how we find the MobileDataLogger sandbox to find the data file reader sandbox path
+
+###Step5: need to install keyboard and capture the keyboard file path
  - use XCode to install it. 
  - We also need to change the sequence ID in the tweek.mx file. 
  - To find the sequence ID of the keyboard, we need to set the customized keyboard as the default keyboard in the language setting. 
  - then run the deviceconsole, find the sequence ID where it has PluginKitPlugin. The sequence ID after PluginKitPlugin is the ID for the keyboard. 
  - replace the sequence ID in the tweek.mx with the sequence ID you just get. 
  
-##### need to cd to /Applications then chmod -R 777 to give permission to write data to Calender, Photo and Slideshow app. 
+###Step6: change the permission for some original system apps
+  - need to cd to /Applications then chmod -R 777 to give permission to write data to Calender, Photo and Slideshow app. 
   - use "ssh root@192.131.250.025" to log in the ipad. 
   - the password is "alpine"
   - then run "chmod 777 /var/mobile/Containers/Data/Application/2437026F-3995-48EB-B2A3-86B3ECC01297" to give it all permissions. 
@@ -86,4 +92,3 @@ Aug 19 23:25:16 iPad29 MobileDataLogger[2123] <Warning>: MobileDataLogger_filepa
 Here comes our testing drive. Please fasten your seat belt.
 
 On the 'Analysis' tab, in order to refresh, drag the page down to 1/4 of the screen and hold for 1 second before releasing. 
-
