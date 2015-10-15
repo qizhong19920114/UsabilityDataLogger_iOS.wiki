@@ -57,22 +57,22 @@ To register/profile an iOS device, we need to get the device's UUID in the XCode
 ## Installation part 3 (SandBox Path)
 Need to change the SandBox Path in cydia tweak code to be able to find and modify data files. The biggest challenge of iOS jailbreak development is file operation. Directoreis of user applications and system applications are encoded with a sequence of numbers and letters and the sandbox sequence changes everytime the application re-installed. Therefore, certain sandbox sequence (for Usability Data Logger UI and for Pro Documents) need to be known and added to the tweak code. All other apps's data are accessed using the Unix "find" command. 
 
-#####Step1: find and replace the file path of Mobile Data Logger app. 
+#####Step1: find and replace the file path of Mobile Data Logger app in Tweak.xm 
 Open deviceconsole on your Macbook terminal. Open the application on your mobile device. Go to Recording tab and click on "start button". The file path should be shown in the terminal. For example, you should see a line similar to the line below. The file path of the app in this example is /var/mobile/Containers/Data/Application/2437026F-3995-48EB-B2A3-86B3ECC01297. And the sandbox sequence is 2437026F-3995-48EB-B2A3-86B3ECC01297.  (make sure you write this down because you will need this for the tweak source code)
 
 ```
 Aug 19 23:25:16 iPad29 MobileDataLogger[2123] <Warning>: MobileDataLogger_filepath: /var/mobile/Containers/Data/Application/2437026F-3995-48EB-B2A3-86B3ECC01297/Documents
 ```
-#####Step2: find and replace the file path of data file reader (WiFi HD is what we use )
+#####Step2: find and replace the file path of data file reader Tweak.xm (WiFi HD is what we use )
 Use the similar method of how we find the MobileDataLogger sandbox to find the data file reader sandbox path and the ID of the app. 
 
 #####Step3: changing file access permission for non-system apps
 need to chmod on the /var/mobile/Containers/Data/Application/ directory to 777 to obtain read and write permission.  
 
-#####Step4: find and replace the file path of Safari
+#####Step4: find and replace the file path of Safari in Tweak.xm 
 Use the similar method of how we find the MobileDataLogger sandbox to find the data file reader sandbox path
 
-#####Step5: need to install keyboard and capture the keyboard file path
+#####Step5: need to install keyboard and capture the keyboard file path in Tweak.xm 
  - use XCode to install it. 
  - We also need to change the sequence ID in the tweek.mx file. 
  - To find the sequence ID of the keyboard, we need to set the customized keyboard as the default keyboard in the language setting. 
@@ -88,7 +88,7 @@ Use the similar method of how we find the MobileDataLogger sandbox to find the d
   - ls -l /Applications/ to check the permission changes. (-l parameter is for details.)
 
 #####Extra notes: 
-for step1, step2, step4 and step5, here are the information for the current sandbox path and app ID in the Tweak.mm file. 
+for step1, step2, step4 and step5, here are the information for the current sandbox path and app ID in the Tweak.xm file. 
 
 MobileDataLogger sandbox path:
 
