@@ -90,19 +90,24 @@ Use the similar method of how we find the MobileDataLogger sandbox to find the d
 #####Extra notes: 
 for step1, step2, step4 and step5, here are the information for the current sandbox path and app ID in the Tweak.mm file. 
 
-MobileDataLogger sandbox path
+MobileDataLogger sandbox path:
+
 /var/mobile/Containers/Data/Application/23306C91-42C6-4383-84B3-0D2555601861/Documents/
 
 Third party Keyboard sandbox path: 
+
 /var/mobile/Containers/Data/PluginKitPlugin/E218849B-F22B-4F14-AB19-054CA1095914/Documents/
 
 Output file reader sandbox path: 
-/var/mobile/Containers/Data/Application/349B7DDF-0358-476B-B4D4-6408710444D4/Documents
+
+/var/mobile/Containers/Data/Application/349B7DDF-0358-476B-B4D4-6408710444D4/Documents/
 
 Safari sandbox path: 
+
 /private/var/mobile/Containers/Data/Application/1A2F04E2-47E6-4745-9084-0CA12F4C1F6F/Library/Safari/
 
-Output file reader id: 
+Output file reader id:
+ 
 @"com.savysoda.WiFiHDFree
 
 Use find and replace built in function in Sublime2 to modify those values. 
