@@ -57,36 +57,55 @@ To register/profile an iOS device, we need to get the device's UUID in the XCode
 ## Installation part 3 (SandBox Path)
 Need to change the SandBox Path in cydia tweak code to be able to find and modify data files. The biggest challenge of iOS jailbreak development is file operation. Directoreis of user applications and system applications are encoded with a sequence of numbers and letters and the sandbox sequence changes everytime the application re-installed. Therefore, certain sandbox sequence (for Usability Data Logger UI and for Pro Documents) need to be known and added to the tweak code. All other apps's data are accessed using the Unix "find" command. 
 
-###Step1: find and replace the file path of Mobile Data Logger app. 
+#####Step1: find and replace the file path of Mobile Data Logger app. 
 Open deviceconsole on your Macbook terminal. Open the application on your mobile device. Go to Recording tab and click on "start button". The file path should be shown in the terminal. For example, you should see a line similar to the line below. The file path of the app in this example is /var/mobile/Containers/Data/Application/2437026F-3995-48EB-B2A3-86B3ECC01297. And the sandbox sequence is 2437026F-3995-48EB-B2A3-86B3ECC01297.  (make sure you write this down because you will need this for the tweak source code)
 
 ```
 Aug 19 23:25:16 iPad29 MobileDataLogger[2123] <Warning>: MobileDataLogger_filepath: /var/mobile/Containers/Data/Application/2437026F-3995-48EB-B2A3-86B3ECC01297/Documents
 ```
-###Step2: find and replace the file path of data file reader (Documents Pro is what we use )
-Use the similar method of how we find the MobileDataLogger sandbox to find the data file reader sandbox path
+#####Step2: find and replace the file path of data file reader (WiFi HD is what we use )
+Use the similar method of how we find the MobileDataLogger sandbox to find the data file reader sandbox path and the ID of the app. 
 
-###Step3: changing file access permission for non-system apps
+#####Step3: changing file access permission for non-system apps
 need to chmod on the /var/mobile/Containers/Data/Application/ directory to 777 to obtain read and write permission.  
 
-###Step4: find and replace the file path of Safari
+#####Step4: find and replace the file path of Safari
 Use the similar method of how we find the MobileDataLogger sandbox to find the data file reader sandbox path
 
-###Step5: need to install keyboard and capture the keyboard file path
+#####Step5: need to install keyboard and capture the keyboard file path
  - use XCode to install it. 
  - We also need to change the sequence ID in the tweek.mx file. 
  - To find the sequence ID of the keyboard, we need to set the customized keyboard as the default keyboard in the language setting. 
  - then run the deviceconsole, find the sequence ID where it has PluginKitPlugin. The sequence ID after PluginKitPlugin is the ID for the keyboard. 
  - replace the sequence ID in the tweek.mx with the sequence ID you just get. 
  
-###Step6: change the permission for some original system apps
+#####Step6: change the permission for some original system apps
   - need to cd to /Applications then chmod -R 777 to give permission to write data to Calender, Photo and Slideshow app. 
   - use "ssh root@192.131.250.025" to log in the ipad. 
   - the password is "alpine"
   - then run "chmod 777 /var/mobile/Containers/Data/Application/2437026F-3995-48EB-B2A3-86B3ECC01297" to give it all permissions. 
   - chmod -R 777 /Applications/
   - ls -l /Applications/ to check the permission changes. (-l parameter is for details.)
-  - 
+
+#####Extra notes: 
+for step1, step2, step4 and step5, here are the information for the current sandbox path and app ID in the Tweak.mm file. 
+
+MobileDataLogger sandbox path
+/var/mobile/Containers/Data/Application/23306C91-42C6-4383-84B3-0D2555601861/Documents/
+
+Third party Keyboard sandbox path: 
+/var/mobile/Containers/Data/PluginKitPlugin/E218849B-F22B-4F14-AB19-054CA1095914/Documents/
+
+Output file reader sandbox path: 
+/var/mobile/Containers/Data/Application/349B7DDF-0358-476B-B4D4-6408710444D4/Documents
+
+Safari sandbox path: 
+/private/var/mobile/Containers/Data/Application/1A2F04E2-47E6-4745-9084-0CA12F4C1F6F/Library/Safari/
+
+Output file reader id: 
+@"com.savysoda.WiFiHDFree
+
+Use find and replace built in function in Sublime2 to modify those values. 
   
 ## Testing the app
 Here comes our testing drive. Please fasten your seat belt.
